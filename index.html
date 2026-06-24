@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TaskFlow Pro</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+<div class="background-blur blur1"></div>
+<div class="background-blur blur2"></div>
+
+<div class="container">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <i class="fa-solid fa-rocket"></i>
+            <h2>TaskFlow Pro</h2>
+        </div>
+
+        <div class="profile-card">
+
+            <div class="profile-img">
+                <i class="fa-solid fa-user"></i>
+            </div>
+
+            <h3>Karan</h3>
+
+            <p id="greeting">
+                Good Morning ☀️
+            </p>
+
+        </div>
+
+        <div class="streak-card">
+            <h3>🔥 Streak</h3>
+            <span id="streakCount">0 Days</span>
+        </div>
+
+        <div class="productivity-card">
+            <h3>👑 Level</h3>
+            <span id="productivityLevel">
+                Beginner
+            </span>
+        </div>
+
+        <button id="focusBtn">
+            <i class="fa-solid fa-bullseye"></i>
+            Focus Mode
+        </button>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <!-- HEADER -->
+
+        <header class="topbar">
+
+            <h1>
+                Dashboard
+            </h1>
+
+            <div class="top-actions">
+
+                <button id="themeToggle">
+                    🌙
+                </button>
+
+            </div>
+
+        </header>
+
+        <!-- QUOTE -->
+
+        <section class="quote-section">
+
+            <div class="quote-card">
+
+                <p id="quote">
+                    Success is the sum of small efforts repeated daily.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- STATS -->
+
+        <section class="stats-container">
+
+            <div class="stat-card">
+                <h2 id="totalTasks">0</h2>
+                <p>Total Tasks</p>
+            </div>
+
+            <div class="stat-card">
+                <h2 id="activeTasks">0</h2>
+                <p>Active</p>
+            </div>
+
+            <div class="stat-card">
+                <h2 id="completedTasks">0</h2>
+                <p>Completed</p>
+            </div>
+
+            <div class="stat-card">
+                <h2 id="completionRate">0%</h2>
+                <p>Success Rate</p>
+            </div>
+
+        </section>
+
+        <!-- PROGRESS -->
+
+        <section class="progress-section">
+
+            <div class="glass-card">
+
+                <h3>📈 Productivity Progress</h3>
+
+                <div class="progress-bar">
+
+                    <div class="progress-fill"
+                    id="progressFill"></div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- TASK FORM -->
+
+        <section class="task-form-section">
+
+            <div class="glass-card">
+
+                <h2>Add New Task</h2>
+
+                <form id="taskForm">
+
+                    <input
+                    type="text"
+                    id="taskInput"
+                    placeholder="Enter Task"
+                    required>
+
+                    <input
+                    type="date"
+                    id="dueDate">
+
+                    <input
+type="date"
+id="dueDate">
+
+<select id="category">
+
+    <option value="study">
+        📚 Study
+    </option>
+
+    <option value="work">
+        💼 Work
+    </option>
+
+    <option value="personal">
+        👤 Personal
+    </option>
+
+    <option value="health">
+        🏃 Health
+    </option>
+
+</select>
+
+<select id="priority">
+
+    <option value="high">
+        🔴 High Priority
+    </option>
+
+    <option value="medium">
+        🟡 Medium Priority
+    </option>
+
+    <option value="low">
+        🟢 Low Priority
+    </option>
+
+</select>
+
+<button type="submit">
+    Add Task
+</button>
+
+</form>
+
+</div>
+
+</section>
+
+                    
+
+        <!-- SEARCH -->
+
+        <section class="search-section">
+
+            <input
+            type="text"
+            id="searchInput"
+            placeholder="🔍 Search Tasks">
+
+        </section>
+
+        <!-- FILTERS -->
+
+        <section class="filter-section">
+
+            <button class="filter-btn active"
+            data-filter="all">
+                All
+            </button>
+
+            <button class="filter-btn"
+            data-filter="active">
+                Active
+            </button>
+
+            <button class="filter-btn"
+            data-filter="completed">
+                Completed
+            </button>
+
+        </section>
+
+        <!-- TASKS -->
+
+        <section id="taskContainer">
+
+        </section>
+
+        <!-- EMPTY STATE -->
+
+        <div id="emptyState">
+
+            <h2>
+                🚀 No Tasks Yet
+            </h2>
+
+            <p>
+                Start your productivity journey today.
+            </p>
+
+        </div>
+
+        <!-- ACHIEVEMENTS -->
+
+        <section class="achievement-section">
+
+            <div class="glass-card">
+
+                <h2>🏆 Achievements</h2>
+
+                <div id="achievementContainer">
+
+                    <div class="badge">
+                        First Task
+                    </div>
+
+                    <div class="badge">
+                        7 Day Streak
+                    </div>
+
+                    <div class="badge">
+                        Productivity Master
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- NOTES -->
+
+        <section class="notes-section">
+
+            <div class="glass-card">
+
+                <h2>📝 Quick Notes</h2>
+
+                <textarea
+                id="notesArea"
+                placeholder="Write something...">
+                </textarea>
+
+            </div>
+
+        </section>
+
+        <!-- ANALYTICS -->
+
+        <section class="analytics-section">
+
+            <div class="glass-card">
+
+                <h2>📊 Analytics</h2>
+
+                <div class="analytics-grid">
+
+                    <div>
+                        Weekly Tasks:
+                        <span id="weeklyTasks">
+                            0
+                        </span>
+                    </div>
+
+                    <div>
+                        Monthly Tasks:
+                        <span id="monthlyTasks">
+                            0
+                        </span>
+                    </div>
+
+                    <div>
+                        Productive Day:
+                        <span id="bestDay">
+                            Monday
+                        </span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- POMODORO -->
+
+        <section class="pomodoro-section">
+
+            <div class="glass-card">
+
+                <h2>
+                    ⏰ Pomodoro Timer
+                </h2>
+
+                <h1 id="timer">
+                    25:00
+                </h1>
+
+                <div class="timer-buttons">
+
+                    <button id="startTimer">
+                        Start
+                    </button>
+
+                    <button id="pauseTimer">
+                        Pause
+                    </button>
+
+                    <button id="resetTimer">
+                        Reset
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<div id="confettiContainer"></div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
